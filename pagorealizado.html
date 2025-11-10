@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="estilos.css" rel="stylesheet"/>
+    <title>Pago realizado</title>
+</head>
+<body>
+    <header>
+    <h1>GUITAR /<span> STRINGS</span></h1>
+    </header>
+    <main class="mainpago">
+        <section class="pago">
+            <div>
+            <h2>¡Pago realizado!</h2>
+            <img src="check.png" alt="check">
+            <p>Total: <span id="total"></span></p>
+            <a href="index.html">Regresar</a>
+            </div>
+        </section>
+    </main>
+    <script>
+        const total = document.getElementById("total");
+        let ticket = JSON.parse(localStorage.getItem("ticket")) || [];
+        let preciototal = 0;
+
+        for (const producto of ticket) {
+            let subtotalnum = producto.precio * producto.cantidad;
+
+            preciototal += parseFloat(subtotalnum);
+
+        }
+        total.textContent = "$" + preciototal.toFixed(2);
+
+        const fechaActual = new Date()
+        let historialItem = {
+        fecha: fechaActual,
+        total: preciototal,
+        productos: ticket 
+        };
+
+        let historial = JSON.parse(localStorage.getItem("historial")) || [];
+        historial.push(historialItem);
+        localStorage.setItem("historial", JSON.stringify(historial));
+        console.log(historial);
+        localStorage.setItem("ticket", JSON.stringify([]));
+        // localStorage.setItem("historial", JSON.stringify([]));
+
+    </script>
+</body>
+</html>

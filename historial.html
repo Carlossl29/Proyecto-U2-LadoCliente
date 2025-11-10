@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="estilos.css" rel="stylesheet"/>
+    <title>Historial</title>
+</head>
+<body>
+    <header>
+    <h1>GUITAR /<span> STRINGS</span></h1>
+    <a href="index.html" class="enlace">Principal</a>
+    </header>
+        <main>
+        <section class="procesarpago">
+            <div>
+            <h2>Historial</h2>
+
+            <div class="historial">
+
+                <div id="historialLista" class="historialLista">
+                </div>
+            </div>
+            </div>
+        </section>
+        <section class="procesarpago">
+            <div>
+            <h2>Ticket</h2>
+
+            <div class="resumenHistorial">
+                <div class="header">
+                    <h3>Resumen</h3>
+                    <h3 id="fecha"></h4>
+                </div>
+
+                <div id="listaticket" class="lista">
+
+                </div>
+                <p class="total"><strong>Total:</strong> <span id="total">$0.00</span></p>
+            </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        const listaHistorial = document.getElementById("historialLista");
+        const listaTicket = document.getElementById("listaticket");
+        const fecha = document.getElementById("fecha");
+        const total = document.getElementById("total");
+        let historial = JSON.parse(localStorage.getItem("historial")) || [];
+        let index = 0;
+        let ticketseleccionado;
+
+        for (const ticket of historial) {
+            const fila = document.createElement("div");
+            fila.classList.add("ticket");
+            fila.dataset.id = index;
+            const fecha = document.createElement("p");
+            fecha.textContent = "Ticket del " + new Date(ticket.fecha).toLocaleDateString('es-ES');
+            const total = document.createElement("p");
+            total.textContent = "$" + ticket.total.toFixed(2);
+            fila.append(fecha, total);
+            listaHistorial.appendChild(fila);
+            index++;
+        }
+
+        listaHistorial.addEventListener("click", function(e) {
+            if (e.target.classList.contains("ticket") || e.target.parentNode.classList.contains("ticket")) {
+            let ticket = e.target;
+            if (ticketseleccionado != null) {
+                ticketseleccionado.classList.remove("seleccionado");
+            }
+            if (ticket.classList.contains("ticket")) {
+                ticket.classList.add("seleccionado");
+                ticketseleccionado = ticket;
+            }
+            else {
+                ticket.parentNode.classList.add("seleccionado");
+                ticketseleccionado = ticket.parentNode;
+            }
+            let idx = ticketseleccionado.dataset.id;
+            mostrarTicket(idx)
+        }
+        })
+
+        function mostrarTicket(idx) {
+            productos = historial[idx].productos;
+            preciototal = historial[idx].total;
+
+            listaTicket.replaceChildren();
+            for (const producto of productos) {
+                const fila = document.createElement("div");
+                const nombre = document.createElement("p");
+                nombre.innerHTML = producto.nombre + "&nbsp;" + " – " + "&nbsp;" + producto.cantidad;
+                const subtotal = document.createElement("p");
+                let subtotalnum = producto.precio * producto.cantidad;
+                subtotal.textContent = "$" + (subtotalnum).toFixed(2);
+
+                fila.append(nombre, subtotal);
+                listaTicket.appendChild(fila);
+            }
+            fecha.textContent = new Date(historial[idx].fecha).toLocaleDateString('es-ES');
+            total.textContent = "$" + preciototal.toFixed(2);
+        }
+
+
+    </script>
+</body>
+</html>

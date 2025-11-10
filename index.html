@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="estilos.css" rel="stylesheet"/>
+    <title>Guitar Strings</title>
+</head>
+<body>
+    <header>
+    <h1>GUITAR /<span> STRINGS</span></h1>
+    <a href="historial.html" class="enlace">Historial</a>
+    </header>
+
+    <main>
+        <section class="productos">
+            <div class="producto">
+                <h2>Zippy Slinky</h2>
+                <img src="cuerdas2.png" alt="cuerda"/>
+                <p>$179.00</p>
+            </div>
+            <div class="producto">
+                <h2>Extra Slinky</h2>
+                <img src="cuerdas3.png" alt="cuerda"/>
+                <p>$169.00</p>
+            </div>
+            <div class="producto">
+                <h2>Mighty Slinky</h2>
+                <img src="cuerdas4.png" alt="cuerda"/>
+                <p>$139.00</p>
+            </div>
+            <div class="producto">
+                <h2>Hyper Slinky</h2>
+                <img src="cuerdas5.png" alt="cuerda"/>
+                <p>$159.00</p>
+            </div>
+            <div class="producto">
+                <h2>Super Slinky</h2>
+                <img src="cuerdas6.png" alt="cuerda"/>
+                <p>$179.00</p>
+            </div>
+            <div class="producto">
+                <h2>Primo Slinky</h2>
+                <img src="cuerdas7.png" alt="cuerda"/>
+                <p>$149.00</p>
+            </div>
+            <div class="producto">
+                <h2>Hybrid Slinky</h2>
+                <img src="cuerdas8.png" alt="cuerda"/>
+                <p>$189.00</p>
+            </div>
+            <div class="producto">
+                <h2>Turbo Slinky</h2>
+                <img src="cuerdas9.png" alt="cuerda"/>
+                <p>$199.00</p>
+            </div>
+            <div class="producto">
+                <h2>Regular Slinky</h2>
+                <img src="cuerdas10.png" alt="cuerda"/>
+                <p>$149.00</p>
+            </div>
+            <div class="producto">
+                <h2>Ultra Slinky</h2>
+                <img src="cuerdas11.png" alt="cuerda"/>
+                <p>$179.00</p>
+            </div>
+            <div class="producto">
+                <h2>Mega Slinky</h2>
+                <img src="cuerdas12.png" alt="cuerda"/>
+                <p>$179.00</p>
+            </div>
+            <div class="producto">
+                <h2>Power Slinky</h2>
+                <img src="cuerdas13.png" alt="cuerda"/>
+                <p>$189.00</p>
+            </div>
+            <div class="producto">
+                <h2>Heavy Bottom</h2>
+                <img src="cuerdas14.png" alt="cuerda"/>
+                <p>$199.00</p>
+            </div>
+            <div class="producto">
+                <h2>Mondo Slinky</h2>
+                <img src="cuerdas15.png" alt="cuerda"/>
+                <p>$169.00</p>
+            </div>
+            <div class="producto">
+                <h2>Burly Slinky</h2>
+                <img src="cuerdas16.png" alt="cuerda"/>
+                <p>$159.00</p>
+            </div>
+            <div class="producto">
+                <h2>Beefy Bottom</h2>
+                <img src="cuerdas17.png" alt="cuerda"/>
+                <p>$189.00</p>
+            </div>
+            <div class="producto">
+                <h2>Beefy Slinky</h2>
+                <img src="cuerdas18.png" alt="cuerda"/>
+                <p>$179.00</p>
+            </div>
+             <div class="producto">
+                <h2>Not Even</h2>
+                <img src="cuerdas19.png" alt="cuerda"/>
+                <p>$149.00</p>
+            </div>
+            <div class="producto">
+                <h2>Magnum</h2>
+                <img src="cuerdas20.png" alt="cuerda"/>
+                <p>$179.00</p>
+            </div>
+        </section>
+        <section class="cobro">
+            <div class="headercobro">
+                <p>Producto</p>
+                <p>Cantidad</p>
+                <p>Subtotal</p>
+            </div>
+            <div class="cuerpocobro">
+            </div>
+            <div class="footercobro">
+                <div>
+                <p>Total:</p>
+                <p id="totalcantidad">0</p>
+                <p id="totalprecio">$0.00</p>
+                </div>
+                <div>
+                <a class="pagar" href="procesarpago.html">Proceder al pago</a>
+                <a class="cancelar">Cancelar</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modalCodigo" class="modal">
+    <div class="contenidoModal">
+        <h2>Ingrese el código</h2>
+        <div>
+        <input type="password" id="inputCodigo" disabled/>
+        </div>
+        <div class="teclado">
+        <button class="num">1</button>
+        <button class="num">2</button>
+        <button class="num">3</button>
+        <button class="num">4</button>
+        <button class="num">5</button>
+        <button class="num">6</button>
+        <button class="num">7</button>
+        <button class="num">8</button>
+        <button class="num">9</button>
+        <button id="borrar" class="borrar">←</button>
+        <button id="cancelar" class="cancelar">x</button>
+        <button id="aceptar" class="aceptar">✔</button>
+        </div>
+    </div>
+    </div>
+
+    <script>
+    const productos = document.querySelector(".productos");
+    const cuerpoCobro = document.querySelector(".cuerpocobro");
+    const totalPrecio = document.getElementById("totalprecio");
+    const totalCantidad = document.getElementById("totalcantidad");
+    const btnPagar = document.querySelector(".pagar");
+    const btnCancelar = document.querySelector(".cancelar");
+
+    let productoseleccionado;
+
+    const modalCodigo = document.getElementById("modalCodigo");
+    const teclado = document.querySelector(".teclado");
+    const inputCodigo = document.getElementById("inputCodigo");
+    const codigo = 5159;
+
+    let ticket = JSON.parse(localStorage.getItem("ticket")) || [];
+
+    cuerpoCobro.replaceChildren();
+
+    productos.addEventListener("click", function(e) {
+        if (e.target.classList.contains("producto") || e.target.parentNode.classList.contains("producto")) {
+            let producto = e.target;
+            if (productoseleccionado != null) {
+                productoseleccionado.classList.remove("seleccionado");
+            }
+            if (producto.classList.contains("producto")) {
+                producto.classList.add("seleccionado");
+                productoseleccionado = producto;
+            }
+            else {
+                producto.parentNode.classList.add("seleccionado");
+                productoseleccionado = producto.parentNode;
+            }
+            let nombre = productoseleccionado.children[0].textContent;
+            let precio = parseFloat(productoseleccionado.children[2].textContent.replace("$",""));
+            agregarProducto(nombre, precio)
+        }
+    })
+
+    function agregarProducto(nombre, precio) {
+        let productoExistente = ticket.find(producto => producto.nombre === nombre);
+        if (productoExistente) 
+        {
+            productoExistente.cantidad += 1;
+        } 
+        else 
+        {
+            ticket.push({ nombre, precio, cantidad: 1 });
+        }
+        guardarTicket();
+        console.log(ticket);
+        mostrarTicket();
+    }
+    
+    function guardarTicket() {
+        localStorage.setItem("ticket", JSON.stringify(ticket));
+    }
+
+    function mostrarTicket() {
+        cuerpoCobro.replaceChildren();
+        let preciototal = 0;
+        let cantidadtotal = 0;
+        for (const producto of ticket) {
+            const fila = document.createElement("div");
+            const nombre = document.createElement("p");
+            nombre.textContent = producto.nombre;
+            const cantidad = document.createElement("p");
+            cantidad.textContent = producto.cantidad;
+            const subtotal = document.createElement("p");
+            let subtotalnum = producto.precio * producto.cantidad;
+            subtotal.textContent = "$" + (subtotalnum).toFixed(2);
+
+            preciototal += parseFloat(subtotalnum);
+            cantidadtotal += parseFloat(producto.cantidad);
+
+            fila.append(nombre, cantidad, subtotal);
+            cuerpoCobro.appendChild(fila);
+        }
+        totalPrecio.textContent = "$" + preciototal.toFixed(2);
+        totalCantidad.textContent = cantidadtotal;
+    }
+
+    btnPagar.addEventListener("click", function(e) {
+        if (ticket.length == 0) {
+            event.preventDefault();
+        }
+    })
+
+    btnCancelar.addEventListener("click", function() {
+        if (ticket.length != 0) {
+            modalCodigo.style.display = "flex";
+        }
+    });
+
+    teclado.addEventListener("click", function(e) {
+        let elemento = e.target;
+        if (elemento.classList.contains("num")) {
+            inputCodigo.value += elemento.textContent;
+        }
+        else if (elemento.classList.contains("borrar")) {
+            inputCodigo.value = inputCodigo.value.slice(0, -1);
+        }
+        else if (elemento.classList.contains("aceptar")) {
+            if (codigo == inputCodigo.value) {
+                cancelarTicket();
+                inputCodigo.value = "";
+                modalCodigo.style.display = "none";
+            }
+            else {
+                inputCodigo.value = "";
+            }
+        }
+        else if (elemento.classList.contains("cancelar")) {
+            inputCodigo.value = "";
+            modalCodigo.style.display = "none";
+        }
+    })
+
+    function cancelarTicket() {
+        localStorage.setItem("ticket", JSON.stringify([]));
+        ticket = JSON.parse(localStorage.getItem("ticket")) || [];
+        mostrarTicket();
+    }
+
+    mostrarTicket(); 
+
+</script>
+</body>
+</html>

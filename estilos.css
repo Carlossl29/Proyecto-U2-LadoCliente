@@ -1,0 +1,461 @@
+        html, body {
+        padding: 0px;
+        margin: 0px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        width: 100%;
+        height: 100vh;
+        justify-items: center;
+        background-color: white;
+        user-select: none;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        }
+        header {
+            background-color: #fafafa;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 2px 4px gainsboro;
+            margin-bottom: 10px;
+        }
+        main {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            gap: 10px;
+        }
+        h1 {
+            margin: 10px 0px;
+            font-weight:bold;
+            color: black;
+            font-size: 2.1rem;
+            letter-spacing: 10px;
+        }
+        h1 span {
+            color: #ff10a4;
+        }
+        section {
+            display: flex;
+            flex-wrap: wrap;
+            width: 50%;
+            gap: 10px;
+            padding: 0px 15px;
+            margin: 10px;
+            margin-bottom: 100px;
+        }
+        .productos {
+            overflow-x: auto;
+        }
+        .productos div {
+            align-self: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 125px;
+            gap: 5px;
+            padding: 10px;
+            transition: transform 0.3s ease;
+        }
+        .productos h2 {
+            margin: 0px;
+            font-size: 1.2rem;
+            font-weight: normal;
+            color: black;
+
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 100%;
+            text-align: center;
+        }
+        .productos img {
+            width: 125px;
+            height: 125px;
+        }
+        .productos p {
+            margin: 0px;
+            color: #ff10a4;
+        }
+        .productos .seleccionado {
+            background-color: #f3f3f3;
+            transform: scale(1.05);
+            font-weight: 600;
+        }
+        .productos .seleccionado h2 {
+            font-weight:600;
+        }
+        .cobro {
+            display: grid;
+            background-color: white;
+            padding: 0px;
+            grid-template-rows: 50px auto 120px;
+            gap: 0px;
+            padding-right: 15px;
+        }
+        .headercobro {
+            width: 100%;
+            background-color: #ff10a4;
+            color: #fafafa;
+            font-weight: bold;
+            font-size: 1.2rem;
+            height: 50px;
+            align-items: center;
+            display: grid;
+            grid-template-columns: 55% 20% 25%;
+            text-align: center;
+            box-shadow: 0 2px 4px gainsboro;
+            z-index: 10;
+            border-left: 1px solid #ff10a4;
+            border-right: 1px solid #ff10a4;
+        }
+        .headercobro p {
+            margin: 0px;
+            text-align: center;
+        }
+        .headercobro div {
+            width: 100%;
+            font-size: 1.5rem;
+        }
+        .cuerpocobro {
+            display: flex;
+            /* background-color: #fafafa; */
+            background-color: white;
+            width: 100%;
+            flex-direction: column;
+            overflow-y: auto;
+            border-left: 1px solid gainsboro;
+            border-right: 1px solid gainsboro;
+            border-bottom: 1px solid gainsboro;
+        }
+        .cuerpocobro div {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 55% 20% 25%;
+            text-align: center;
+            /* border-bottom: 1px solid gainsboro; */
+            margin-bottom: 5px;
+            background-color: white;
+            border-bottom: 1px solid gainsboro;
+        }
+        .cuerpocobro div p {
+            font-size: 1.1rem;
+            margin: 10px;
+            font-weight: 400;
+            color: black;
+        }
+        .footercobro div {
+            height: 60px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 55% 20% 25%;
+            text-align: center;
+            border-left: 1px solid gainsboro;
+            border-right: 1px solid gainsboro;
+            background: #fafafa;
+        }
+        .footercobro div:first-of-type p {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .footercobro div:last-of-type {
+            border-left: 1px solid #ff10a4;
+        }
+        .footercobro .pagar {
+            grid-column: span 2;
+            background-color: #ff10a4;
+            border-bottom: 1px solid #ff10a4;
+            color: white;
+            font-weight: bold;
+            border: 0px;
+            font-size: 1.2rem;
+            align-content: center;
+        }
+        .footercobro .cancelar {
+            background-color: #fafafa;
+            border: 1px solid gainsboro;
+            color: black;
+            border-right: 0px;
+            font-size: 1.2rem;
+            align-content: center;
+        }
+        .footercobro .pagar {
+            text-decoration: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: #00000080;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+        .contenidoModal {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            text-align: center;
+        }
+        .contenidoModal h2 {
+            background-color: #ff10a4;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 0px;
+            border: 1px solid #ff10a4;
+            padding: 15px 0px;
+        }
+        .contenidoModal div:first-of-type {
+            border-left: 1px solid gainsboro;
+            border-right: 1px solid gainsboro;
+        }
+        .contenidoModal input {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            align-self: center;
+            padding: 5px;
+            border: 1px solid gainsboro;
+            width: 190px;
+            text-align: center;
+        }
+        .modal .teclado {
+            display: grid;
+            grid-template-columns: repeat(3, 60px);
+            gap: 10px;
+            justify-content: center;
+            padding: 25px 50px 35px 50px;
+            border-left: 1px solid gainsboro;
+            border-right: 1px solid gainsboro;
+            border-bottom: 1px solid gainsboro;
+            border-top: 0px;
+        }
+        .modal button {
+            padding: 15px;
+            font-size: 18px;
+            background-color: #fafafa;
+            border: 1px solid gainsboro;
+            transition: background-color 0.1s ease, transform 0.1s ease;
+        }
+        .modal button:active {
+            background-color: #f3f3f3; 
+            transform: scale(0.98);  
+        }
+
+        .mainpago {
+            margin: 0px;
+            padding: 0px;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            align-items: center;
+        }
+        .procesarpago {
+            display: flex;
+            flex-direction: column;
+            width: auto;
+            margin: 0px;
+            width: 50%;
+            padding: 10px;
+        }
+        .resumen, .resumenHistorial {
+            padding: 5px;
+            background-color: #fafafa;
+            border: 1px solid gainsboro;
+            display: grid;
+            grid-template-rows: 50px 250px 45px 75px;
+            grid-template-columns: 100%;
+        }
+        .resumen h3, .resumenHistorial h3 {
+            margin: 10px 5px 5px 5px;
+        }
+        .resumen h3:last-of-type, .resumenHistorial h3:last-of-type {
+            font-weight: normal;
+        }
+        .resumen .header, .resumenHistorial .header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid gainsboro;
+            padding-bottom: 5px;
+            padding-right: 15px;
+        }
+        .procesarpago h2 {
+            margin: 0px;
+            background-color: #ff10a4;
+            color: white;
+            padding: 5px 0px 5px 15px;
+        }
+        .procesarpago .lista {
+            overflow-y: auto;
+            padding: 0px;
+            border-bottom: 0px;
+        }
+        .lista div {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px;
+            padding-bottom: 5px;
+            padding-right: 15px;
+            gap: 5px;
+        }
+        .lista div:first-of-type, .historialLista div:first-of-type {
+            margin-top: 5px;
+        }
+        .lista div p {
+            margin: 5px;
+            font-size: 1.1rem;
+        }
+        .procesarpago .total {
+            border-top: 1px solid gainsboro;
+            text-align: right;
+            padding-right: 25px;
+            font-size: 1.1rem;
+            margin: 0px;
+            padding-top: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid gainsboro;
+        }
+        .resumen .botones {
+            margin-top: 15px;
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-content: center;
+        }
+        .botones a {
+            font-size: 1.1rem;
+            padding: 15px 0px;
+            text-align: center;
+            border: 1px solid gainsboro;
+            background-color: white;
+            transition: background-color 0.1s ease, transform 0.1s ease;
+            color: black;
+            text-decoration: none;
+        }
+        .botones a:active {
+            background-color: #f3f3f3; 
+            transform: scale(0.98);   
+        }
+
+
+        .mainpago {
+            margin: 0px;
+            padding: 0px;
+            flex-direction: column;
+            width: 100%;
+            align-items: center;
+        }
+        .pago {
+            display: flex;
+            flex-direction: column;
+            align-content: center;
+            padding: 0px;
+            margin: 0px;
+        }
+        .pago div {
+            justify-items: center;
+            padding: 20px;
+        }
+        .pago div h2 {
+            margin-top: 0px;
+        }
+        .pago div p {
+            font-size: 1.2rem;
+            margin: 20px 0px 25px 0px;
+        }
+        .pago img {
+            width: 80px;
+            height: 80px;
+            display: flex;
+        }
+        .tarjeta:first-of-type{
+            width: 90px;
+            height: 90px;
+        }
+        .mensajetarjeta {
+            width: 200px;
+            text-align: center;
+        }
+        .pago a {
+            display: block;
+            padding: 10px 0px;
+            background-color: #fafafa;
+            border: 1px solid gainsboro;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            color: black;
+            margin-bottom: 10px;
+        }
+        .pago a:active {
+            background-color: #f3f3f3; 
+            transform: scale(0.98);   
+        }
+        .pago .continuar {
+            background-color: #ff10a4;
+            color: white;
+        }
+        .continuar:first-of-type:active {
+            background-color: #ff1ca8; 
+            transform: scale(0.98);   
+        }
+        .historial {
+            padding: 5px;
+            background-color: white;
+            border: 1px solid gainsboro;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            grid-template-columns: 100%;
+        }
+        .historialLista {
+            overflow-y: auto;
+            padding: 0px;
+            border-bottom: 0px;
+        }
+        .historialLista div {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 5px;
+            border-bottom: 1px;
+            padding-bottom: 10px;
+            padding-right: 15px;
+            border-bottom: 1px solid gainsboro;
+            gap: 5px;
+        }
+        .historial div p {
+            margin: 5px;
+            font-size: 1.1rem;
+        }
+        .resumenHistorial {
+            grid-template-rows: 50px 355px 45px;
+        }
+        .resumenHistorial .total {
+            border-bottom: 0px;
+        }
+        .historial .seleccionado {
+            font-weight: bold;
+        }
+        .enlace {
+            position: absolute;
+            top: 0; 
+            left: 0;
+            z-index: 10; 
+            background-color: #f3f3f3;
+            color: black; 
+            font-weight: bold;
+            border: 1px solid gainsboro;
+            padding: 19px 40px;
+            font-size: 18px;
+            text-decoration: none;
+        }
+        .enlace:first-of-type:active {
+            background-color: #e9e9e9; 
+            transform: scale(0.98);   
+        }
+
+
+
+

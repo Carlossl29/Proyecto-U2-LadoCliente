@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="estilos.css" rel="stylesheet"/>
+    <title>Pago con tarjeta</title>
+</head>
+<body>
+    <header>
+    <h1>GUITAR /<span> STRINGS</span></h1>
+    </header>
+        <main class="mainpago">
+        <section class="pago">
+            <div>
+            <h2 id="mensaje" class="mensajetarjeta">Ingrese su tarjeta</h2>
+            <img class="tarjeta" src="tarjeta.png" alt="tarjeta">
+            <p>Total: <span id="total"></span></p>
+            <a class="continuar" id="continuar">Continuar</a>
+            <a id="volver" href="procesarpago.html">Volver</a>
+            </div>
+        </section>
+    </main>
+    <script>
+        const mensaje = document.getElementById("mensaje");
+        const total = document.getElementById("total");
+        const btnContinuar = document.getElementById("continuar");
+        const btnVolver = document.getElementById("volver");
+        let ticket = JSON.parse(localStorage.getItem("ticket")) || [];
+        let preciototal = 0;
+        let flag = true;
+
+        for (const producto of ticket) {
+            let subtotalnum = producto.precio * producto.cantidad;
+
+            preciototal += parseFloat(subtotalnum);
+
+        }
+        total.textContent = "$" + preciototal.toFixed(2);
+        let puntos = 0;
+        let puntos2 = 0;
+
+        btnContinuar.addEventListener("click", function(){
+            if (flag) {
+                flag = false;
+            mensaje.textContent = "Procesando";
+            btnVolver.style.pointerEvents = "none";
+            let timer = setInterval(() => {
+                if (puntos == 3) {
+                    clearInterval(timer);
+                    mensaje.textContent = "Validando";
+                    let timer2 = setInterval(() => {
+                        if (puntos2 == 3) {
+                            clearInterval(timer2);
+                            mensaje.textContent += ".";
+                            mensaje.textContent = "Aceptado";
+                            window.location.href = "pagorealizado.html"
+                        }
+                        else {
+                            mensaje.textContent +=".";
+                            puntos2++;
+                        }
+                    }, 1000);
+                }
+                else {
+                    mensaje.textContent += ".";
+                    puntos++;
+                }
+            }, 1000);
+        }
+        })
+    </script>
+</body>
+</html>

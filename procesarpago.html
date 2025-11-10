@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="estilos.css" rel="stylesheet"/>
+    <title>Procesar pago</title>
+</head>
+<body>
+    <header>
+    <h1>GUITAR /<span> STRINGS</span></h1>
+    </header>
+        <main class="mainpago">
+        <section class="procesarpago">
+            <div>
+            <h2>Procesar pago</h2>
+
+            <div class="resumen">
+                <div class="header">
+                    <h3>Resumen de tu compra</h3>
+                    <h3 id="fecha"></h4>
+                </div>
+
+                <div id="listaticket" class="lista">
+                </div>
+                <p class="total"><strong>Total:</strong> <span id="total">$0.00</span></p>
+                <div class="botones">
+                <a href="index.html">Volver</a>
+                <a href="pagorealizado.html">Pagar en efectivo</a>
+                <a href="pagotarjeta.html">Pagar con tarjeta</a>
+                </div>
+            </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        const lista = document.getElementById("listaticket");
+        const total = document.getElementById("total");
+        const fecha = document.getElementById("fecha");
+        let ticket = JSON.parse(localStorage.getItem("ticket")) || [];
+
+
+        function mostrarTicket() {
+        lista.replaceChildren();
+        let preciototal = 0;
+        for (const producto of ticket) {
+            const fila = document.createElement("div");
+            const nombre = document.createElement("p");
+            nombre.innerHTML = producto.nombre + "&nbsp;" + " – " + "&nbsp;" + producto.cantidad;
+            const subtotal = document.createElement("p");
+            let subtotalnum = producto.precio * producto.cantidad;
+            subtotal.textContent = "$" + (subtotalnum).toFixed(2);
+
+            preciototal += parseFloat(subtotalnum);
+
+            fila.append(nombre, subtotal);
+            lista.appendChild(fila);
+        }
+        fecha.textContent = new Date().toLocaleDateString('es-ES');
+        total.textContent = "$" + preciototal.toFixed(2);
+        }
+
+        mostrarTicket();
+
+    </script>
+</body>
+</html>
